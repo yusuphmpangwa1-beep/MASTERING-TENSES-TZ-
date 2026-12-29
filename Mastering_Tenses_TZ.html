@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16834a">
+<title>Mastering Tenses TZ</title>
+<style>
+:root{--green:#16834a;--blue:#159bd7;--black:#17212b;--gold:#f6c445;--bg:#f4f7f8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
+header{background:linear-gradient(110deg,var(--green),#087caa);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:25px}header p{margin:0;font-size:14px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:3;box-shadow:0 2px 7px #0001}
+nav button,.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:#e7f3ec;color:#14643a}nav button.active{background:var(--green);color:#fff}
+main{max-width:900px;margin:auto;padding:15px}.panel{background:#fff;border-radius:14px;padding:17px;margin:12px 0;box-shadow:0 2px 10px #0000000c}
+h2{color:#116d40;margin-top:0}h3{margin-bottom:8px;color:#126b42}.muted{color:#66727c;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{border:1px solid #dce6e0;border-radius:12px;padding:13px;background:#fbfdfc}
+select{padding:11px;border:1px solid #ccd8d1;border-radius:8px;width:100%;font-size:16px;margin:5px 0 12px}
+.example{padding:10px;border-left:4px solid var(--green);background:#f2f8f4;margin:7px 0;border-radius:5px}
+.question{padding:13px;border:1px solid #e0e7e3;border-radius:10px;margin:10px 0}
+.question input{width:100%;padding:11px;border:1px solid #cbd5cf;border-radius:7px;margin-top:8px;font-size:16px}
+.feedback{font-size:14px;margin-top:6px}.correct{color:#137b3e}.wrong{color:#bd3131}
+.hidden{display:none}.score{font-size:20px;font-weight:bold;color:var(--green)}
+footer{text-align:center;color:#718078;padding:20px;font-size:12px}
+.small{font-size:13px}.pill{display:inline-block;background:#eaf5ee;color:#176b3f;border-radius:20px;padding:5px 9px;font-size:12px}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header><h1>MASTERING TENSES TZ</h1><p>Learn • Practise • Test • Improve</p><p style="margin-top:10px;font-weight:bold">Prepared by Mpangwa</p></header>
+<nav>
+<button class="active" onclick="showTab('home',this)">Home</button>
+<button onclick="showTab('lessons',this)">12 Tenses</button>
+<button onclick="showTab('practice',this)">Exercises</button>
+<button onclick="showTab('tests',this)">Tests</button>
+</nav>
+<main>
+<section id="home" class="tab">
+<div class="panel"><h2>Welcome to Mastering Tenses TZ</h2>
+<p>This app helps you learn and practise all the 12 English tenses.</p>
+<div class="grid">
+<div class="card"><h3>12 Tenses</h3><p>Learn forms and examples in affirmative, negative and interrogative sentences.</p></div>
+<div class="card"><h3>36 Exercises</h3><p>Three difficulty levels for every tense: Easy, Medium and Difficult. Each exercise has 10 questions.</p></div>
+<div class="card"><h3>3 Tests</h3><p>Easy, Medium and Difficult. Each test contains 25 mixed-tense questions.</p></div>
+<div class="card"><h3>Instant correction</h3><p>Submit your answers to see your score, corrections and correct answers.</p></div>
+</div></div>
+<div class="panel"><h3>How to use</h3><ol><li>Open <b>12 Tenses</b> and study the examples.</li><li>Choose a tense under <b>Exercises</b>.</li><li>Complete all 10 questions and submit.</li><li>Take the mixed-tense tests when ready.</li></ol></div>
+</section>
+<section id="lessons" class="tab hidden"><div class="panel"><h2>Learn the 12 English Tenses</h2>
+<label for="lessonSelect">Choose a tense</label><select id="lessonSelect" onchange="renderLesson()"></select><div id="lessonContent"></div></div></section>
+<section id="practice" class="tab hidden"><div class="panel"><h2>Tense Exercises</h2>
+<label>Choose a tense</label><select id="practiceTense"></select>
+<label>Choose difficulty</label><select id="practiceLevel"><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Difficult">Difficult</option></select>
+<button class="btn" onclick="startPractice()">Start 10-question exercise</button><div id="practiceArea"></div></div></section>
+<section id="tests" class="tab hidden"><div class="panel"><h2>Mixed Tense Tests</h2><p>Each test contains 25 questions covering all 12 tenses.</p>
+<label>Choose test difficulty</label><select id="testLevel"><option>Easy</option><option>Medium</option><option>Difficult</option></select>
+<button class="btn" onclick="startTest()">Start 25-question test</button><div id="testArea"></div></div></section>
+</main>
+<footer>MASTERING TENSES TZ • Prepared by Mpangwa • English learning application</footer>
+<script>
+const tenses=[
+{name:"Simple Present",form:"Subject + base verb (add -s/-es for he, she, it)",neg:"Subject + do/does + not + base verb",q:"Do/Does + subject + base verb?",use:"Habits, routines, facts and general truths.",ex:[["She teaches English.","She does not teach English.","Does she teach English?"],["They play football.","They do not play football.","Do they play football?"],["The sun rises in the east.","The sun does not rise in the west.","Does the sun rise in the east?"]],verbs:[["go","goes","went","gone"],["study","studies","studied","studied"],["play","plays","played","played"],["teach","teaches","taught","taught"],["eat","eats","ate","eaten"]]},
+{name:"Present Continuous",form:"Subject + am/is/are + verb-ing",neg:"Subject + am/is/are + not + verb-ing",q:"Am/Is/Are + subject + verb-ing?",use:"Actions happening now or around the present time.",ex:[["I am reading a book.","I am not reading a book.","Am I reading a book?"],["He is cooking food.","He is not cooking food.","Is he cooking food?"],["They are playing outside.","They are not playing outside.","Are they playing outside?"]],verbs:[["read","reads","read","read"],["cook","cooks","cooked","cooked"],["play","plays","played","played"],["write","writes","wrote","written"]]},
+{name:"Present Perfect",form:"Subject + has/have + past participle",neg:"Subject + has/have + not + past participle",q:"Has/Have + subject + past participle?",use:"Past actions connected to the present; experiences and recent results.",ex:[["She has finished her work.","She has not finished her work.","Has she finished her work?"],["We have visited Dodoma.","We have not visited Dodoma.","Have we visited Dodoma?"],["He has written a letter.","He has not written a letter.","Has he written a letter?"]],verbs:[["finish","finishes","finished","finished"],["visit","visits","visited","visited"],["write","writes","wrote","written"],["eat","eats","ate","eaten"]]},
+{name:"Present Perfect Continuous",form:"Subject + has/have + been + verb-ing",neg:"Subject + has/have + not + been + verb-ing",q:"Has/Have + subject + been + verb-ing?",use:"Actions that started in the past and continue, or have a present result.",ex:[["I have been studying for two hours.","I have not been studying for two hours.","Have I been studying for two hours?"],["She has been teaching since 2020.","She has not been teaching since 2020.","Has she been teaching since 2020?"],["They have been working all day.","They have not been working all day.","Have they been working all day?"]],verbs:[["study","studies","studied","studied"],["teach","teaches","taught","taught"],["work","works","worked","worked"]]},
+{name:"Simple Past",form:"Subject + past form of the verb",neg:"Subject + did + not + base verb",q:"Did + subject + base verb?",use:"Completed actions at a definite time in the past.",ex:[["She visited her aunt.","She did not visit her aunt.","Did she visit her aunt?"],["They went to school.","They did not go to school.","Did they go to school?"],["I wrote a story.","I did not write a story.","Did I write a story?"]],verbs:[["visit","visits","visited","visited"],["go","goes","went","gone"],["write","writes","wrote","written"],["play","plays","played","played"]]},
+{name:"Past Continuous",form:"Subject + was/were + verb-ing",neg:"Subject + was/were + not + verb-ing",q:"Was/Were + subject + verb-ing?",use:"An action in progress at a particular time in the past.",ex:[["I was cooking at 7 p.m.","I was not cooking at 7 p.m.","Was I cooking at 7 p.m.?"],["They were sleeping.","They were not sleeping.","Were they sleeping?"],["She was reading.","She was not reading.","Was she reading?"]],verbs:[["cook","cooks","cooked","cooked"],["sleep","sleeps","slept","slept"],["read","reads","read","read"]]},
+{name:"Past Perfect",form:"Subject + had + past participle",neg:"Subject + had + not + past participle",q:"Had + subject + past participle?",use:"An action completed before another past action or time.",ex:[["She had left before I arrived.","She had not left before I arrived.","Had she left before I arrived?"],["They had eaten lunch.","They had not eaten lunch.","Had they eaten lunch?"],["I had done the work.","I had not done the work.","Had I done the work?"]],verbs:[["leave","leaves","left","left"],["eat","eats","ate","eaten"],["do","does","did","done"]]},
+{name:"Past Perfect Continuous",form:"Subject + had + been + verb-ing",neg:"Subject + had + not + been + verb-ing",q:"Had + subject + been + verb-ing?",use:"An action continuing for a period before another past event.",ex:[["He had been working for hours.","He had not been working for hours.","Had he been working for hours?"],["We had been waiting since noon.","We had not been waiting since noon.","Had we been waiting since noon?"],["She had been studying all night.","She had not been studying all night.","Had she been studying all night?"]],verbs:[["work","works","worked","worked"],["wait","waits","waited","waited"],["study","studies","studied","studied"]]},
+{name:"Simple Future",form:"Subject + will + base verb",neg:"Subject + will + not + base verb",q:"Will + subject + base verb?",use:"Predictions, promises, decisions and future facts.",ex:[["I will visit you tomorrow.","I will not visit you tomorrow.","Will I visit you tomorrow?"],["She will help us.","She will not help us.","Will she help us?"],["They will travel next week.","They will not travel next week.","Will they travel next week?"]],verbs:[["visit","visits","visited","visited"],["help","helps","helped","helped"],["travel","travels","travelled","travelled"]]},
+{name:"Future Continuous",form:"Subject + will + be + verb-ing",neg:"Subject + will + not + be + verb-ing",q:"Will + subject + be + verb-ing?",use:"An action that will be in progress at a future time.",ex:[["I will be teaching at 9 a.m.","I will not be teaching at 9 a.m.","Will I be teaching at 9 a.m.?"],["She will be travelling.","She will not be travelling.","Will she be travelling?"],["They will be playing.","They will not be playing.","Will they be playing?"]],verbs:[["teach","teaches","taught","taught"],["travel","travels","travelled","travelled"],["play","plays","played","played"]]},
+{name:"Future Perfect",form:"Subject + will + have + past participle",neg:"Subject + will + not + have + past participle",q:"Will + subject + have + past participle?",use:"An action that will be completed before a future time.",ex:[["She will have finished by noon.","She will not have finished by noon.","Will she have finished by noon?"],["I will have arrived by Monday.","I will not have arrived by Monday.","Will I have arrived by Monday?"],["They will have built the house.","They will not have built the house.","Will they have built the house?"]],verbs:[["finish","finishes","finished","finished"],["arrive","arrives","arrived","arrived"],["build","builds","built","built"]]},
+{name:"Future Perfect Continuous",form:"Subject + will + have + been + verb-ing",neg:"Subject + will + not + have + been + verb-ing",q:"Will + subject + have + been + verb-ing?",use:"Emphasises the duration of an action up to a future time.",ex:[["By June, I will have been teaching for ten years.","By June, I will not have been teaching for ten years.","Will I have been teaching for ten years by June?"],["She will have been working for five hours.","She will not have been working for five hours.","Will she have been working for five hours?"],["They will have been living here for a year.","They will not have been living here for a year.","Will they have been living here for a year?"]],verbs:[["teach","teaches","taught","taught"],["work","works","worked","worked"],["live","lives","lived","lived"]]}
+];
+const subjects=["I","You","He","She","We","They","The teacher","My mother","The pupils","John"];
+const verbs=["clean","cook","write","read","visit","teach","play","study","build","eat","watch","carry"];
+const objects=["the classroom","a letter","English","football","dinner","the lesson","the house","a book","the garden","their homework"];
+const irregular={write:["writes","wrote","written"],eat:["eats","ate","eaten"],build:["builds","built","built"],teach:["teaches","taught","taught"],read:["reads","read","read"],go:["goes","went","gone"]};
+const forms=[
+(v,s)=>s==="He"||s==="She"||s==="The teacher"||s==="My mother"||s==="John"? (irregular[v]?.[0]|| (v.endsWith("y")?v.slice(0,-1)+"ies":v+"s")):v,
+(v)=>v+"ing",
+(v)=>irregular[v]?.[1]||v+"ed",
+(v)=>irregular[v]?.[2]||v+"ed"
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+function fillSelects(){let opts=tenses.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');document.getElementById('lessonSelect').innerHTML=opts;document.getElementById('practiceTense').innerHTML=opts;renderLesson();}
+function renderLesson(){let t=tenses[+document.getElementById('lessonSelect').value||0];document.getElementById('lessonContent').innerHTML=`<h3>${t.name}</h3><p>${t.use}</p><div class="card"><b>Affirmative:</b> ${t.form}<br><b>Negative:</b> ${t.neg}<br><b>Interrogative:</b> ${t.q}</div><h3>Examples</h3>${t.ex.map(e=>`<div class="example"><b>Affirmative:</b> ${e[0]}<br><b>Negative:</b> ${e[1]}<br><b>Interrogative:</b> ${e[2]}</div>`).join('')}`;}
+function makeQuestion(ti,level,n){let t=tenses[ti],s=subjects[(n*3+ti)%subjects.length],v=verbs[(n*5+ti)%verbs.length],o=objects[(n*7+ti)%objects.length];let aux,correct,stem;
+let third=["He","She","The teacher","My mother","John"].includes(s);
+switch(ti){
+case 0: aux=third?"does":"do";correct=forms[0](v,s);stem=`${s} usually ______ ${o}. (${v})`;break;
+case 1: aux=third?"is":(s==="I"?"am":"are");correct=forms[1](v);stem=`${s} ${aux} ______ ${o} now. (${v})`;break;
+case 2: aux=third?"has":"have";correct=forms[3](v);stem=`${s} ${aux} ______ ${o} already. (${v})`;break;
+case 3: aux=third?"has":"have";correct=forms[1](v);stem=`${s} ${aux} been ______ for two hours. (${v})`;break;
+case 4: aux="did";correct=forms[2](v);stem=`Yesterday, ${s} ______ ${o}. (${v})`;break;
+case 5: aux=third?"was":"were";correct=forms[1](v);stem=`At 8 p.m., ${s} was/were ______ ${o}. (${v})`;break;
+case 6: aux="had";correct=forms[3](v);stem=`Before noon, ${s} had ______ ${o}. (${v})`;break;
+case 7: aux="had";correct=forms[1](v);stem=`${s} had been ______ for an hour. (${v})`;break;
+case 8: aux="will";correct=v;stem=`Tomorrow, ${s} will ______ ${o}. (${v})`;break;
+case 9: aux="will";correct=forms[1](v);stem=`At this time tomorrow, ${s} will be ______ ${o}. (${v})`;break;
+case 10: aux="will have";correct=forms[3](v);stem=`By Friday, ${s} will have ______ ${o}. (${v})`;break;
+default: aux="will have been";correct=forms[1](v);stem=`By June, ${s} will have been ______ for months. (${v})`;
+}
+if(level==="Difficult" && n%3===0){stem=stem.replace("______", "________");}
+return {stem,answer:correct,tense:t.name};
+}
+let current=[];
+function renderQuiz(area,qs){current=qs;document.getElementById(area).innerHTML=`<div class="pill">${qs.length} questions</div><div id="${area}Questions">${qs.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.stem)}</b><input id="${area}a${i}" autocomplete="off" placeholder="Type your answer"><div class="feedback" id="${area}f${i}"></div></div>`).join('')}</div><button class="btn" onclick="markQuiz('${area}')">Submit and correct</button> <button class="btn" style="background:#53636d" onclick="resetQuiz('${area}')">Try again</button><div id="${area}score"></div>`;}
+function startPractice(){let ti=+document.getElementById('practiceTense').value,lev=document.getElementById('practiceLevel').value;let qs=Array.from({length:10},(_,i)=>makeQuestion(ti,lev,i));renderQuiz('practiceArea',qs);}
+function startTest(){let lev=document.getElementById('testLevel').value;let qs=Array.from({length:25},(_,i)=>makeQuestion((i*5+Math.floor(i/2))%12,lev,i));renderQuiz('testArea',qs);}
+function markQuiz(area){let score=0;current.forEach((q,i)=>{let el=document.getElementById(area+'a'+i),fb=document.getElementById(area+'f'+i);let ans=el.value.trim().toLowerCase().replace(/[.!?]/g,'');let expected=q.answer.toLowerCase().replace(/[.!?]/g,'');if(ans===expected){score++;fb.className='feedback correct';fb.textContent='Correct!';}else{fb.className='feedback wrong';fb.textContent='Incorrect. Correct answer: '+q.answer;}});document.getElementById(area+'score').innerHTML=`<p class="score">Your score: ${score}/${current.length} (${Math.round(score/current.length*100)}%)</p><p>${score===current.length?'Excellent work!':score>=current.length*.7?'Good effort. Review your mistakes.':'Keep practising. Study the tense rules and try again.'}</p>`;}
+function resetQuiz(area){renderQuiz(area,current);}
+fillSelects();
+</script>
+</body></html>
